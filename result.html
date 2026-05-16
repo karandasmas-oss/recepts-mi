@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block content %}
+<a href="/" class="back-link">← Назад</a>
+
+<div class="header">
+    <h1>🍽️ Ваше меню на день</h1>
+    <p>Общая калорийность: <strong>{{ total_calories }}</strong></p>
+    <p>Использованные продукты: {{ stock|join(', ') }}</p>
+</div>
+
+<!-- ЗАВТРАК -->
+<div class="meal-section breakfast-section">
+    <h2 class="meal-title breakfast-title">🌅 ЗАВТРАК (8:00)</h2>
+    <div class="meal-grid">
+        <div class="meal-card">
+            <h3>🍳 Основное блюдо</h3>
+            {% if menu.breakfast.main %}
+                {% for recipe in menu.breakfast.main %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ recipe | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ recipe }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+        <div class="meal-card">
+            <h3>☕ Напиток</h3>
+            {% if menu.breakfast.drink %}
+                {% for drink in menu.breakfast.drink %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ drink | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ drink }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- ПЕРЕКУС -->
+<div class="meal-section snack-section">
+    <h2 class="meal-title snack-title">🍎 ПЕРЕКУС (10:00)</h2>
+    <div class="meal-grid">
+        <div class="meal-card">
+            <h3>🥨 Лёгкий перекус</h3>
+            {% if menu.snack_morning.main %}
+                {% for snack in menu.snack_morning.main %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ snack | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ snack }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- ОБЕД -->
+<div class="meal-section lunch-section">
+    <h2 class="meal-title lunch-title">☀️ ОБЕД (13:00)</h2>
+    <div class="meal-grid">
+        <div class="meal-card">
+            <h3>🥗 Салат / Закуска</h3>
+            {% if menu.lunch.salad %}
+                {% for salad in menu.lunch.salad %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ salad | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ salad }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+        <div class="meal-card">
+            <h3>🥣 Первое блюдо</h3>
+            {% if menu.lunch.first %}
+                {% for soup in menu.lunch.first %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ soup | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ soup }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+        <div class="meal-card">
+            <h3>🍽️ Второе блюдо</h3>
+            {% if menu.lunch.second %}
+                {% for dish in menu.lunch.second %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ dish | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ dish }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+        <div class="meal-card">
+            <h3>☕ Напиток</h3>
+            {% if menu.lunch.drink %}
+                {% for drink in menu.lunch.drink %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ drink | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ drink }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+        {% if menu.lunch.dessert %}
+        <div class="meal-card">
+            <h3>🍰 Десерт</h3>
+            {% for dessert in menu.lunch.dessert %}
+                <p class="recipe-name">
+                    <a href="https://yandex.ru/search/?text={{ dessert | urlencode }} рецепт" 
+                       target="_blank" 
+                       class="recipe-link">
+                        {{ dessert }}
+                    </a>
+                </p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- ПОЛДНИК -->
+<div class="meal-section snack-section">
+    <h2 class="meal-title snack-title">🍪 ПОЛДНИК (16:00)</h2>
+    <div class="meal-grid">
+        <div class="meal-card">
+            <h3>🍪 Лёгкий перекус</h3>
+            {% if menu.snack_evening.main %}
+                {% for snack in menu.snack_evening.main %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ snack | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ snack }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- УЖИН -->
+<div class="meal-section dinner-section">
+    <h2 class="meal-title dinner-title">🌙 УЖИН (19:00)</h2>
+    <div class="meal-grid">
+        <div class="meal-card">
+            <h3>🥗 Салат / Закуска</h3>
+            {% if menu.dinner.salad %}
+                {% for salad in menu.dinner.salad %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ salad | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ salad }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+        <div class="meal-card">
+            <h3>🍽️ Второе блюдо</h3>
+            {% if menu.dinner.second %}
+                {% for dish in menu.dinner.second %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ dish | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ dish }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+        <div class="meal-card">
+            <h3>☕ Напиток</h3>
+            {% if menu.dinner.drink %}
+                {% for drink in menu.dinner.drink %}
+                    <p class="recipe-name">
+                        <a href="https://yandex.ru/search/?text={{ drink | urlencode }} рецепт" 
+                           target="_blank" 
+                           class="recipe-link">
+                            {{ drink }}
+                        </a>
+                    </p>
+                {% endfor %}
+            {% else %}
+                <p class="no-recipe">Нет подходящего рецепта</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- СПИСОК ПОКУПОК -->
+<div class="shopping-card">
+    <h3>🛒 Список покупок</h3>
+    {% if shopping_list %}
+        <ul>
+            {% for item in shopping_list %}
+                <li>
+                    <a href="https://yandex.ru/search/?text={{ item | urlencode }} купить" 
+                       target="_blank" 
+                       class="shopping-link">
+                        {{ item }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>✅ У вас есть все необходимые продукты!</p>
+    {% endif %}
+</div>
+
+<div class="actions">
+    <button onclick="window.print()" class="btn-secondary">🖨️ Распечатать</button>
+    <a href="/" class="btn-primary">🔄 Новое меню</a>
+</div>
+{% endblock %}

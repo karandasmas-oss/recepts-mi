@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1>🍽️ Умный планировщик питания</h1>
+    <p>Автоматический подбор полноценного меню на день</p>
+</div>
+
+<div class="form-container">
+    <form method="POST">
+        <!-- Продукты в наличии -->
+        <div class="form-group">
+            <label for="stock">📦 Какие продукты у вас есть?</label>
+            <input type="text" id="stock" name="stock" 
+                   placeholder="например: яйца, молоко, хлеб, курица, картофель, лук, морковь"
+                   required>
+            <small>Введите через запятую. Чем больше укажете, тем точнее будет подбор!</small>
+        </div>
+
+        <!-- Максимальное время готовки -->
+        <div class="form-group">
+            <label for="max_time">⏱️ Максимальное время готовки (минут):</label>
+            <input type="number" id="max_time" name="max_time" value="60" min="5" max="180">
+            <small>Сколько минут вы готовы готовить одно блюдо?</small>
+        </div>
+
+        <!-- Диета -->
+        <div class="form-group">
+            <label for="diet">🥗 Диетические ограничения:</label>
+            <select id="diet" name="diet">
+                <option value="">Нет ограничений</option>
+                <option value="веган">Веган (без продуктов животного происхождения)</option>
+                <option value="вегетарианец">Вегетарианец (без мяса и рыбы)</option>
+            </select>
+        </div>
+
+        <!-- Аллергии -->
+        <div class="form-group">
+            <label for="allergies">⚠️ Аллергии и непереносимость:</label>
+            <input type="text" id="allergies" name="allergies" 
+                   placeholder="например: лактоза, глютен, орехи, рыба">
+            <small>Введите через запятую. Блюда с этими продуктами будут исключены.</small>
+        </div>
+
+        <!-- Десерт к обеду -->
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="include_dessert" checked>
+                🍰 Включить десерт к обеду
+            </label>
+            <small>Сладкое после обеда — приятное дополнение!</small>
+        </div>
+
+        <button type="submit" class="btn-primary">✨ Подобрать меню на день</button>
+    </form>
+</div>
+
+<div class="features">
+    <h3>Что вы получите?</h3>
+    <div class="feature-grid">
+        <div class="feature">
+            <span class="emoji">🌅</span>
+            <h4>Завтрак</h4>
+            <p>Основное блюдо + напиток</p>
+        </div>
+        <div class="feature">
+            <span class="emoji">🍎</span>
+            <h4>Перекус (10:00)</h4>
+            <p>Лёгкий перекус между завтраком и обедом</p>
+        </div>
+        <div class="feature">
+            <span class="emoji">☀️</span>
+            <h4>Обед</h4>
+            <p>Салат + суп + второе + напиток + десерт</p>
+        </div>
+        <div class="feature">
+            <span class="emoji">🍪</span>
+            <h4>Полдник (16:00)</h4>
+            <p>Второй лёгкий перекус</p>
+        </div>
+        <div class="feature">
+            <span class="emoji">🌙</span>
+            <h4>Ужин</h4>
+            <p>Салат + второе + напиток</p>
+        </div>
+        <div class="feature">
+            <span class="emoji">🛒</span>
+            <h4>Список покупок</h4>
+            <p>Только то, чего у вас нет</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

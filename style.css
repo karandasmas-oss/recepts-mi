@@ -1,0 +1,407 @@
+/* static/style.css - ПОЛНАЯ ВЕРСИЯ С РОЗОВЫМИ ССЫЛКАМИ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8d0e0 50%, #f5b0c0 100%);
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Заголовок */
+.header {
+    text-align: center;
+    color: #4a2c3a;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+}
+
+.header h1 {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #6b3e5a;
+}
+
+.header p {
+    font-family: 'Lora', 'Georgia', serif;
+    font-size: 1.2rem;
+    opacity: 0.85;
+    font-style: italic;
+}
+
+/* Кнопка "Назад" */
+.back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #6b3e5a;
+    text-decoration: none;
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    background: rgba(255,255,255,0.7);
+    padding: 8px 22px;
+    border-radius: 40px;
+    transition: all 0.3s;
+}
+
+.back-link:hover {
+    background: white;
+    transform: translateX(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Форма */
+.form-container {
+    background: rgba(255,255,255,0.95);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.2);
+    margin-bottom: 40px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #4a2c3a;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #f0d0d8;
+    border-radius: 20px;
+    font-family: 'Lora', 'Georgia', serif;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: white;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #e8a0b8;
+    box-shadow: 0 0 0 3px rgba(232,160,184,0.2);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #8a6a7a;
+    font-family: 'Lora', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.form-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* Кнопки */
+.btn-primary, .btn-secondary {
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #e8a0b8 0%, #d480a0 100%);
+    color: white;
+    box-shadow: 0 6px 18px rgba(212,128,160,0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(212,128,160,0.5);
+}
+
+.btn-secondary {
+    background: #8b6b7b;
+    color: white;
+    box-shadow: 0 4px 12px rgba(139,107,123,0.3);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    background: #7a5a6a;
+}
+
+/* Карточки приёмов пищи */
+.meal-section {
+    margin-bottom: 35px;
+}
+
+.meal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-left: 18px;
+    border-left: 6px solid;
+    color: #4a2c3a;
+}
+
+.breakfast-title { border-left-color: #e8a0b8; }
+.snack-title { border-left-color: #8bc34a; }
+.lunch-title { border-left-color: #e87090; }
+.dinner-title { border-left-color: #7b6b9b; }
+
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+/* Белые карточки для блюд */
+.meal-card {
+    background: rgba(255,255,255,0.98);
+    border-radius: 28px;
+    padding: 22px 26px;
+    transition: all 0.3s;
+    box-shadow: 0 12px 28px -8px rgba(0,0,0,0.12);
+}
+
+.meal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px -12px rgba(0,0,0,0.2);
+}
+
+.meal-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+    color: #4a2c3a;
+    font-weight: 600;
+    border-bottom: 2px solid #e8a0b8;
+    display: inline-block;
+    padding-bottom: 6px;
+}
+
+.recipe-name {
+    font-family: 'Lora', 'Georgia', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #3a2a3a;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.no-recipe {
+    color: #d480a0;
+    font-style: italic;
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+}
+
+/* ===== ВАЖНО: РОЗОВЫЕ ССЫЛКИ (ПЕРЕОПРЕДЕЛЕНИЕ) ===== */
+.recipe-link,
+.recipe-link:link,
+.recipe-link:visited,
+.shopping-link,
+.shopping-link:link,
+.shopping-link:visited,
+.meal-card a,
+.meal-card a:link,
+.meal-card a:visited,
+a.recipe-link,
+a.recipe-link:link,
+a.recipe-link:visited {
+    color: #b8486e !important;
+    text-decoration: none !important;
+    background-color: transparent !important;
+}
+
+.recipe-link:hover,
+.shopping-link:hover,
+.meal-card a:hover,
+a.recipe-link:hover {
+    color: #8a3050 !important;
+    text-decoration: underline !important;
+}
+
+.recipe-link {
+    border-bottom: 1px dashed #d480a0 !important;
+    display: inline-block !important;
+}
+
+.recipe-link:hover {
+    transform: scale(1.02) !important;
+    border-bottom-color: #8a3050 !important;
+}
+
+/* Список покупок */
+.shopping-card {
+    background: rgba(255,255,255,0.98);
+    border-radius: 28px;
+    padding: 28px 32px;
+    margin: 30px 0 25px;
+    box-shadow: 0 12px 28px -8px rgba(0,0,0,0.12);
+}
+
+.shopping-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #4a2c3a;
+    border-left: 5px solid #e87090;
+    padding-left: 18px;
+}
+
+.shopping-card ul {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.shopping-card li {
+    background: #fdf5f7;
+    font-family: 'Lora', serif;
+    padding: 8px 22px;
+    border-radius: 40px;
+    border: 1px solid #f0c8d4;
+    transition: all 0.2s;
+}
+
+.shopping-card li:hover {
+    background: #e8a0b8;
+}
+
+.shopping-card li:hover .shopping-link {
+    color: white !important;
+}
+
+/* Кнопки действий */
+.actions {
+    text-align: center;
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Особенности */
+.features {
+    background: rgba(255,255,255,0.95);
+    border-radius: 32px;
+    padding: 40px;
+    margin-top: 20px;
+}
+
+.features h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4a2c3a;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.feature {
+    text-align: center;
+    padding: 20px;
+}
+
+.emoji {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.feature h4 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+    color: #d480a0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.feature p {
+    font-family: 'Lora', serif;
+    color: #6a5a6a;
+    line-height: 1.5;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 15px;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .meal-title {
+        font-size: 1.5rem;
+    }
+    
+    .meal-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .meal-card {
+        padding: 18px;
+    }
+    
+    .meal-card h3 {
+        font-size: 1.2rem;
+    }
+    
+    .recipe-name {
+        font-size: 1rem;
+    }
+    
+    .actions {
+        flex-direction: column;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .shopping-card li {
+        font-size: 0.85rem;
+        padding: 6px 16px;
+    }
+    
+    .form-container {
+        padding: 25px;
+    }
+}
